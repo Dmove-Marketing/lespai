@@ -280,7 +280,7 @@ section { position: relative; }
 /* ===== Feedbacks ===== */
 #feedbacks { background: var(--cor-ameixa); padding: var(--espaco-secao) 0; overflow: hidden; }
 #feedbacks .circulo-feedback { position: absolute; width: clamp(280px, 30vw, 460px); aspect-ratio: 1; border-radius: 50%; background: var(--cor-roxo); opacity: .35; top: clamp(-220px, -14vw, -120px); right: clamp(-160px, -8vw, -60px); }
-.grade-feedbacks { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr; gap: 20px; list-style: none; margin: 0; padding: 0; }
+.grade-feedbacks { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; list-style: none; margin: 0; padding: 0; }
 .depoimento {
   display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
   padding: 36px 30px 30px; background: var(--cor-ameixa-escura); border-top: 2px solid var(--cor-roxo);
@@ -288,6 +288,9 @@ section { position: relative; }
 .depoimento .aspas { font-family: var(--fonte-titulo); font-size: 64px; line-height: .6; color: var(--cor-lilas); height: 30px; }
 .depoimento blockquote { margin: 0; font-family: var(--fonte-titulo); font-size: 20px; line-height: 1.42; font-weight: 300; color: var(--cor-nevoa); }
 .depoimento cite { font-style: normal; font-size: 12px; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; color: var(--cor-lilas-acinzentado); padding-top: 20px; border-top: 1px solid var(--linha-escura); }
+/* Depoimento em destaque: ocupa a linha inteira, texto maior e em largura de leitura */
+.depoimento--destaque { grid-column: 1 / -1; padding: 48px 56px 40px; }
+.depoimento--destaque blockquote { font-size: clamp(20px, 1.9vw, 26px); line-height: 1.5; max-width: 62em; }
 
 /* ===== Paralax ===== */
 /* Paralax clássico: a foto fica parada e a página desliza por cima (janela recortada com clip-path) */
@@ -437,7 +440,7 @@ section { position: relative; }
 
 /* ===== Responsivo ===== */
 @media (max-width: 1080px) {
-  .grade-feedbacks { grid-template-columns: repeat(2, 1fr); }
+  .depoimento--destaque { padding: 40px 36px 32px; }
   .lista-ocasioes { grid-template-columns: repeat(3, 1fr); }
   .ocasiao:nth-child(4) { border-left: 0; }
   .ocasiao:nth-child(n+4) { border-top: 1px solid rgba(255,255,255,.35); }
@@ -499,12 +502,14 @@ section { position: relative; }
   .mosaico-equipe .coluna:nth-child(2) { margin-top: 40px; }
   .mosaico-equipe .coluna:nth-child(3) { display: none; }
   .grade-feedbacks {
-    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%;
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%; align-items: start;
     overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
     margin: 0 calc(var(--margem) * -1); padding: 0 var(--margem); scroll-padding: 0 var(--margem);
   }
   .grade-feedbacks::-webkit-scrollbar { display: none; }
   .depoimento { scroll-snap-align: start; padding: 30px 24px 24px; }
+  .depoimento--destaque { grid-column: auto; }
+  .depoimento--destaque blockquote { font-size: 18px; }
   .logo-item { height: 52px; }
   .logo-item img { height: calc(var(--h) * .8); }
   .lista-faq summary { padding: 22px 0; }
