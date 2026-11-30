@@ -280,7 +280,7 @@ section { position: relative; }
 /* ===== Feedbacks ===== */
 #feedbacks { background: var(--cor-ameixa); padding: var(--espaco-secao) 0; overflow: hidden; }
 #feedbacks .circulo-feedback { position: absolute; width: clamp(280px, 30vw, 460px); aspect-ratio: 1; border-radius: 50%; background: var(--cor-roxo); opacity: .35; top: clamp(-220px, -14vw, -120px); right: clamp(-160px, -8vw, -60px); }
-.grade-feedbacks { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; list-style: none; margin: 0; padding: 0; }
+.grade-feedbacks { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr; gap: 20px; list-style: none; margin: 0; padding: 0; }
 .depoimento {
   display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
   padding: 36px 30px 30px; background: var(--cor-ameixa-escura); border-top: 2px solid var(--cor-roxo);
