@@ -182,3 +182,26 @@
   }
 
 })();
+
+// Vídeos sob demanda: só baixam (e tocam) quando perto da tela; pausam ao sair.
+// Sem isso o `autoplay` baixa ~11 MB na abertura, mesmo com o vídeo bem abaixo da dobra.
+(function () {
+  var videos = document.querySelectorAll('video[data-lazy-video]');
+  if (!videos.length) return;
+  var conn = navigator.connection || {};
+  var economia = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
+  var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (economia || reduz || !('IntersectionObserver' in window)) return; // fica só com o poster
+  var io = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) {
+        if (!v.getAttribute('src')) { v.src = v.dataset.src; v.load(); }
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      } else if (v.getAttribute('src')) {
+        v.pause();
+      }
+    });
+  }, { rootMargin: '200px 0px' });
+  videos.forEach(function (v) { io.observe(v); });
+})();
