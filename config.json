@@ -23,6 +23,14 @@
         "https://server3n8n.dmove.com.br/webhook/lespai"
       ]
     },
+    "casamentos-form": {
+      "id": "casamentos-form",
+      "preset": "social",
+      "redirect_on_success": "",
+      "webhooks": [
+        "https://server3n8n.dmove.com.br/webhook/lespai"
+      ]
+    },
     "bio-form": {
       "id": "bio-form",
       "preset": "geral",

@@ -1,0 +1,374 @@
+---
+import Base from '../layouts/Base.astro';
+import LeadForm from '../components/LeadForm.astro';
+import Footer from '../components/Footer.astro';
+import config from '../../config.json';
+import '../styles/lespai.css';
+
+const P = config.media.cdn_base + '/photos';
+const V = config.media.cdn_base + '/videos';
+const M = `${P}/lespai-cateringcasamentos`;
+const preset = config.forms['casamentos-form'].preset;
+const webhook = config.forms['casamentos-form'].webhooks[0];
+
+const carrossel = [
+  { n: 2, w: 800, h: 1200, alt: 'Buffet de casamento com queijos, figos e hortênsias azuis' },
+  { n: 1, w: 800, h: 1200, alt: 'Carne empratada com milho e legumes em prato branco' },
+  { n: 3, w: 800, h: 1200, alt: 'Sobremesas com calda de caramelo servidas em potinhos' },
+  { n: 7, w: 1200, h: 800, alt: 'Mesa de buffet iluminada em jardim à noite' },
+  { n: 4, w: 800, h: 1200, alt: 'Travessa prateada com peixe e aspargos' },
+  { n: 6, w: 800, h: 1200, alt: 'Camarões servidos em taças' },
+  { n: 5, w: 800, h: 1200, alt: 'Cumbucas de tartare prontas para servir' },
+  { n: 8, w: 800, h: 1200, alt: 'Bowl de frutos do mar com flor comestível' },
+];
+
+// Mosaico 4 × 6: a ordem importa (posições 1, 6, 7 e 12 são largas; a 3 é o vídeo)
+const galeria = [
+  { n: 11, classe: 'paisagem', w: 1400, h: 933, alt: 'Porções de atum em suporte de madeira com folhas' },
+  { n: 1, classe: 'retrato', w: 934, h: 1400, alt: 'Cheesecake com frutas vermelhas' },
+  { video: true, classe: 'retrato' },
+  { n: 2, classe: 'retrato', w: 933, h: 1400, alt: 'Pratos de atum selado alinhados para o serviço' },
+  { n: 3, classe: 'retrato', w: 933, h: 1400, alt: 'Cumbucas de tartare lado a lado' },
+  { n: 4, classe: 'paisagem foco-centro', w: 933, h: 1400, alt: 'Mesa de queijos e frios com uvas' },
+  { n: 12, classe: 'paisagem', w: 1400, h: 934, alt: 'Bowl com camarão e flor comestível' },
+  { n: 5, classe: 'retrato', w: 933, h: 1400, alt: 'Queijo cremoso com chutney sobre ervas frescas' },
+  { n: 7, classe: 'retrato', w: 933, h: 1400, alt: 'Mesa de saladas decorada com flores' },
+  { n: 8, classe: 'retrato', w: 933, h: 1400, alt: 'Mesa de frios com tomates, figos e flores' },
+  { n: 9, classe: 'retrato', w: 933, h: 1400, alt: 'Cumbuca de ensopado de frutos do mar' },
+  { n: 10, classe: 'paisagem foco-centro', w: 933, h: 1400, alt: 'Taças com camarões prontas para servir' },
+];
+---
+
+<Base
+  title="Catering para Casamentos | L’Espai Banqueteria"
+  description="Catering exclusivo para casamentos, do mini wedding às grandes celebrações. Menus autorais sob medida em São Paulo, Alphaville, Campinas e outras regiões do estado."
+  canonical={`https://${config.domain}/casamentos`}
+  ogImage={`${M}-hero.webp`}
+  favicon={`${P}/favicon.webp`}
+  hideWhatsApp={true}
+>
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600&family=Noto+Serif+Display:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href={`${M}-hero.webp`} fetchpriority="high" />
+  </Fragment>
+
+<header class="topo-fixo" id="cabecalho">
+  <div class="wrap">
+    <a class="logo-moldura" href="#topo" aria-label="L’Espai Banqueteria, voltar ao início">
+      <img src={`${P}/lespai-logo-negativo.svg`} alt="L’Espai Banqueteria" width="738" height="374">
+    </a>
+    <div class="menu">
+      <a class="btn" href="#contato">Solicite uma proposta</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="topo">
+  <div class="hero-midia">
+    <img src={`${M}-hero.webp`} alt="Mãos dos noivos à mesa ao lado de prato de atum selado, flores brancas e vela" width="1525" height="1031" fetchpriority="high">
+  </div>
+  <span class="circulo circulo-1" aria-hidden="true"></span>
+  <span class="circulo circulo-2" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="hero-conteudo">
+      <span class="sobretitulo revelar">Catering para casamentos</span>
+      <h1 class="revelar">Uma experiência gastronômica <em>no seu casamento</em></h1>
+      <p class="hero-texto revelar">Catering exclusivo para celebrar o grande dia com sabores inesquecíveis</p>
+      <a class="btn revelar" href="#contato">Solicite uma proposta</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOBRE ===== -->
+<section class="sobre" id="sobre">
+  <div class="wrap grade-sobre">
+    <div class="sobre-texto">
+      <span class="sobretitulo revelar">Sobre a L’Espai</span>
+      <h2 class="titulo-secao revelar">Sabores autorais. <em>Celebrações singulares.</em></h2>
+      <div class="texto-apoio revelar">
+        <p>Na L’Espai Banqueteria, criamos propostas gastronômicas sob medida para casamentos. Desenvolvemos menus autorais que traduzem o estilo dos noivos em sabores, aromas e momentos especiais.</p>
+        <p>Levamos nosso catering até o local escolhido para o grande dia, com atenção a cada detalhe.</p>
+      </div>
+      <ul class="regioes revelar" aria-label="Regiões atendidas">
+        <li><span class="seta" aria-hidden="true"></span>São Paulo</li>
+        <li><span class="seta" aria-hidden="true"></span>Alphaville</li>
+        <li><span class="seta" aria-hidden="true"></span>Campinas</li>
+      </ul>
+    </div>
+    <div class="sobre-midia revelar">
+      <span class="circulo-ameixa" aria-hidden="true"></span>
+      <video data-lazy-video data-src={`${V}/lespai-cateringcasamentos-sobre.mp4`} poster={`${M}-sobre-poster.webp`} muted loop playsinline preload="none" aria-label="Vídeo dos bastidores: equipe L’Espai preparando e montando o buffet"></video>
+      <img class="triangulo-decor" src={`${P}/lespai-simbolo-triangulo.svg`} alt="" aria-hidden="true" width="126" height="228">
+    </div>
+  </div>
+</section>
+
+<!-- ===== FORMATOS GASTRONÔMICOS ===== -->
+<section class="formatos secao-clara" id="formatos">
+  <div class="formatos-pin" id="formatos-pin"><div class="formatos-sticky">
+  <div class="wrap">
+    <div class="cabecalho-secao">
+      <div>
+        <span class="sobretitulo revelar">Formatos gastronômicos</span>
+        <h2 class="titulo-secao revelar">Sabores para<br> <em>cada momento</em></h2>
+      </div>
+      <p class="texto-apoio revelar">Diferentes formatos de serviço para compor<br> a celebração com personalidade</p>
+    </div>
+    <ul class="grade-formatos">
+      <li class="formato revelar">
+        <div class="formato-foto"><img src={`${M}-formatos-coffeebreak.webp`} alt="Canapés servidos sobre mesa de madeira" width="800" height="1200" loading="lazy"></div>
+        <div class="formato-info"><span class="formato-numero">01</span><h3>Coffee break &amp; welcome coffee</h3><p>Uma recepção acolhedora para os convidados</p></div>
+      </li>
+      <li class="formato revelar">
+        <div class="formato-foto"><img src={`${M}-formatos-almocosempratados.webp`} alt="Medalhões de carne empratados em prato branco" width="1200" height="800" loading="lazy"></div>
+        <div class="formato-info"><span class="formato-numero">02</span><h3>Almoços empratados</h3><p>Elegância e delicadeza em cada serviço à mesa</p></div>
+      </li>
+      <li class="formato revelar">
+        <div class="formato-foto"><img src={`${M}-formatos-francoamericano.webp`} alt="Salada de grãos em travessa prateada de buffet" width="1086" height="724" loading="lazy"></div>
+        <div class="formato-info"><span class="formato-numero">03</span><h3>Franco-americano</h3><p>Sofisticação e variedade em um buffet gourmet</p></div>
+      </li>
+      <li class="formato revelar">
+        <div class="formato-foto"><img src={`${M}-formatos-fingerfood.webp`} alt="Porções de polvo em louças de cerâmica" width="1200" height="800" loading="lazy"></div>
+        <div class="formato-info"><span class="formato-numero">04</span><h3>Coquetéis &amp; finger food</h3><p>Pequenas criações para brindar e celebrar</p></div>
+      </li>
+      <li class="formato revelar">
+        <div class="formato-foto"><img src={`${M}-formatos-ilhasgastronomicas.webp`} alt="Ilha gastronômica com velas e panela de arroz" width="800" height="1200" loading="lazy"></div>
+        <div class="formato-info"><span class="formato-numero">05</span><h3>Ilhas gastronômicas</h3><p>Uma seleção de sabores surpreendentes</p></div>
+      </li>
+      <li class="formato revelar">
+        <div class="formato-foto"><img src={`${M}-formatos-jantaresespeciais.webp`} alt="Fileiras de entradas de tartare para jantar especial" width="800" height="1200" loading="lazy"></div>
+        <div class="formato-info"><span class="formato-numero">06</span><h3>Jantares especiais</h3><p>Menus autorais em até cinco tempos</p></div>
+      </li>
+    </ul>
+  </div>
+  </div></div>
+</section>
+
+<!-- ===== TIPOS DE EVENTOS ===== -->
+<section class="tipos-de-eventos tipos-de-eventos--titulo-longo" id="tipos-de-eventos">
+  <div class="wrap">
+    <div class="cabecalho-centro">
+      <span class="sobretitulo revelar">Tipos de eventos</span>
+      <h2 class="titulo-secao revelar">Do mini wedding <em>às grandes celebrações</em></h2>
+      <p class="texto-apoio revelar">Seja qual for o tamanho do evento, criamos uma proposta exclusiva</p>
+    </div>
+    <ul class="lista-ocasioes lista-ocasioes--cinco revelar">
+      <li class="ocasiao">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="14" r="5.5"/><circle cx="15" cy="14" r="5.5"/><path d="M7.5 5.5L9 3.5h2L12.500 5.500 10 8z"/></svg>
+        Mini weddings
+      </li>
+      <li class="ocasiao">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.800-8-10.500A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.500C20 15.200 12 20 12 20z"/></svg>
+        Casamentos intimistas
+      </li>
+      <li class="ocasiao">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16"/><path d="M5.500 21v-6h13v6"/><path d="M8 15v-5h8v5"/><path d="M12 10V7"/><path d="M12 3.500c1 1.200 1 2.200 0 2.600-1-.400-1-1.400 0-2.600z"/></svg>
+        Casamentos tradicionais
+      </li>
+      <li class="ocasiao">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h6l-.6 5.5a2.4 2.4 0 0 1-4.8 0z"/><path d="M8 12v7"/><path d="M5.5 20h5"/><path d="M13 4h6l-.6 5.5a2.4 2.4 0 0 1-4.8 0z"/><path d="M16 12v7"/><path d="M13.5 20h5"/><path d="M11.2 1.5l.8 1.2M14 1l-.4 1.5M8.5 1.2l.6 1.3"/></svg>
+        Grandes celebrações
+      </li>
+      <li class="ocasiao">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18"/><path d="M4.500 18a7.500 7.500 0 0 1 15 0"/><path d="M12 10.500V8"/><circle cx="12" cy="6.800" r="1.200"/></svg>
+        Recepções e jantares de casamento
+      </li>
+    </ul>
+  </div>
+
+  <div class="carrossel revelar" aria-roledescription="carrossel" aria-label="Galeria de tipos de eventos">
+    <div class="carrossel-janela">
+    <div class="carrossel-trilho" id="carrossel-eventos">
+      {carrossel.map((f) => (
+        <figure><img src={`${M}-tiposdeeventos${f.n}.webp`} alt={f.alt} width={f.w} height={f.h} loading="lazy"></figure>
+      ))}
+    </div>
+    </div>
+    <div class="wrap carrossel-controles">
+      <button class="btn-seta voltar" type="button" data-direcao="-1" aria-label="Fotos anteriores"><span class="seta" aria-hidden="true"></span></button>
+      <button class="btn-seta" type="button" data-direcao="1" aria-label="Próximas fotos"><span class="seta" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EQUIPE OPERACIONAL ===== -->
+<section class="equipe" id="equipe">
+  <div class="wrap grade-equipe">
+    <div class="equipe-titulo">
+      <span class="sobretitulo revelar">Equipe operacional</span>
+      <h2 class="titulo-secao revelar">Talento e técnica <em>por trás</em><br class="quebra-desktop"> de cada sabor</h2>
+    </div>
+    <div class="equipe-texto">
+      <p class="texto-apoio revelar">Sob o comando do chef Diego Cerqueira,<br> uma equipe de chefs renomados<br> assina cada menu</p>
+      <a class="btn btn-contorno revelar" href="#contato">Solicite uma proposta</a>
+    </div>
+    <div class="mosaico-equipe revelar">
+      <div class="coluna">
+        <figure><img src={`${M}-operacao1.webp`} alt="Chef da L’Espai segurando bandeja na cozinha" width="667" height="1000" loading="lazy"></figure>
+        <figure><img src={`${M}-operacao4.webp`} alt="Chef preenchendo taças com saco de confeitar" width="667" height="1000" loading="lazy"></figure>
+      </div>
+      <div class="coluna">
+        <figure><img src={`${M}-operacao2.webp`} alt="Dois chefs finalizando diversas porções" width="667" height="1000" loading="lazy"></figure>
+        <figure><img src={`${M}-operacao6.webp`} alt="Chef finalizando prato em bowl sobre gelo" width="667" height="1000" loading="lazy"></figure>
+      </div>
+      <div class="coluna">
+        <figure><img src={`${M}-operacao3.webp`} alt="Cozinheiro com avental L’Espai preparando receita" width="667" height="1000" loading="lazy"></figure>
+        <figure><img src={`${M}-operacao5.webp`} alt="Equipe de branco montando várias cumbucas" width="667" height="1000" loading="lazy"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEEDBACKS ===== -->
+<section class="feedbacks" id="feedbacks">
+  <span class="circulo-feedback" aria-hidden="true"></span>
+  <div class="wrap">
+    <span class="sobretitulo revelar">Feedbacks</span>
+    <h2 class="visualmente-oculto">Feedbacks de clientes</h2>
+    <ul class="grade-feedbacks grade-feedbacks--quatro revelar">
+      <li class="depoimento">
+        <div>
+          <div class="aspas" aria-hidden="true">“</div>
+          <blockquote><p>L’espai fez o buffet do meu casamento! Desde a degustação, pudemos perceber a grande qualidade dos produtos e da produção. Amamos! O buffet foi muito comentado e elogiado por todos. Foi nossa melhor escolha. Recomendo demais!</p></blockquote>
+        </div>
+        <cite>Larissa Ferreira</cite>
+      </li>
+      <li class="depoimento">
+        <div>
+          <div class="aspas" aria-hidden="true">“</div>
+          <blockquote><p>Que experiência incrível tivemos com o L’espai e o chef Diego no nosso casamento! Serviço e comida impecáveis, rendeu elogios de absolutamente todos os convidados! O Diego foi extremamente atencioso. As expectativas estavam altas e ainda assim foram superadas! Se tivesse 10 estrelas eu dava 12!</p></blockquote>
+        </div>
+        <cite>Monique Pedro</cite>
+      </li>
+      <li class="depoimento">
+        <div>
+          <div class="aspas" aria-hidden="true">“</div>
+          <blockquote><p>Fechamos com o buffet para nosso casamento e não poderíamos estar mais felizes. A comida estava exatamente como provamos na degustação, e o serviço de toda a equipe foi muito elogiado pelos convidados. Recomendo de olhos fechados!</p></blockquote>
+        </div>
+        <cite>Alan Pascoto</cite>
+      </li>
+      <li class="depoimento">
+        <div>
+          <div class="aspas" aria-hidden="true">“</div>
+          <blockquote><p>A L’espai fez o casamento da minha irmã e a comida estava perfeita, além da apresentação linda e serviço super simpático e atencioso. Recomendo muito!</p></blockquote>
+        </div>
+        <cite>Isa Khabbaz</cite>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== PARALAX ===== -->
+<section class="paralax" id="paralax" aria-label="Mesa de buffet L’Espai">
+  <img src={`${M}-paralax.webp`} alt="Noiva servindo-se na mesa de buffet" width="1535" height="1024">
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="faq" id="faq">
+  <div class="wrap grade-faq">
+    <div class="faq-titulo">
+      <span class="sobretitulo revelar">FAQ</span>
+      <h2 class="titulo-secao revelar">Tudo o que você precisa saber <em>para o grande dia</em></h2>
+      <a class="btn revelar" href="#contato">Solicite uma proposta</a>
+    </div>
+    <div class="lista-faq revelar">
+      <details>
+        <summary>A L’Espai Banqueteria oferece catering para casamentos em espaços externos? <span class="seta" aria-hidden="true"></span></summary>
+        <p class="resposta">Sim. Levamos nossa estrutura gastronômica ao local escolhido pelos noivos, adaptando a operação às características de cada espaço.</p>
+      </details>
+      <details>
+        <summary>A L’Espai atende mini weddings e casamentos de grande porte? <span class="seta" aria-hidden="true"></span></summary>
+        <p class="resposta">Sim. Desenvolvemos propostas para diferentes tamanhos de celebração, desde mini weddings até grandes casamentos.</p>
+      </details>
+      <details>
+        <summary>É possível personalizar o menu do casamento? <span class="seta" aria-hidden="true"></span></summary>
+        <p class="resposta">Sim. Cada menu é criado do zero, considerando o estilo dos noivos, o perfil dos convidados e a proposta da celebração.</p>
+      </details>
+      <details>
+        <summary>Quais formatos de serviço estão disponíveis? <span class="seta" aria-hidden="true"></span></summary>
+        <p class="resposta">Oferecemos opções como coquetel, finger food, franco-americano, almoço empratado, ilhas gastronômicas e jantares especiais.</p>
+      </details>
+      <details>
+        <summary>A L’Espai oferece opções para diferentes momentos do casamento? <span class="seta" aria-hidden="true"></span></summary>
+        <p class="resposta">Sim. Podemos desenvolver propostas gastronômicas para recepções, coquetéis, refeições principais e outros momentos da celebração.</p>
+      </details>
+      <details>
+        <summary>Quais regiões a L’Espai Banqueteria atende? <span class="seta" aria-hidden="true"></span></summary>
+        <p class="resposta">Atendemos São Paulo, Alphaville, Campinas e outras regiões do estado de São Paulo.</p>
+      </details>
+      <details>
+        <summary>Como solicitar uma proposta para meu casamento? <span class="seta" aria-hidden="true"></span></summary>
+        <p class="resposta">Preencha o formulário com algumas informações sobre a celebração. Nossa equipe entrará em contato para conhecer seus planos e preparar uma proposta personalizada.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALERIA ===== -->
+<section class="galeria" id="galeria">
+  <div class="wrap">
+    <div class="cabecalho-secao">
+      <div>
+        <span class="sobretitulo revelar">Galeria</span>
+        <h2 class="titulo-secao revelar">Um convite para <em>descobrir nossos sabores</em></h2>
+      </div>
+      <p class="texto-apoio revelar">Conheça algumas das criações gastronômicas da L’Espai</p>
+    </div>
+    <ul class="grade-galeria revelar">
+      {galeria.map((f) => (
+        <li class={f.classe}>
+          {f.video ? (
+            <video data-lazy-video data-src={`${V}/lespai-cateringcasamentos-galeria6.mp4`} poster={`${M}-galeria6-poster.webp`} muted loop playsinline preload="none" aria-label="Vídeo do buffet L’Espai"></video>
+          ) : (
+            <button class="galeria-abrir" type="button" aria-label={`Ampliar foto: ${f.alt}`}><img src={`${M}-galeria${f.n}.webp`} alt={f.alt} width={f.w} height={f.h} loading="lazy"></button>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<!-- ===== CONTATO / FORMULÁRIO ===== -->
+<section class="contato" id="contato">
+  <div class="contato-midia">
+    <img src={`${M}-formulario.webp`} alt="" width="1400" height="754" loading="lazy">
+  </div>
+  <span class="circulo" aria-hidden="true"></span>
+  <div class="wrap grade-contato">
+    <div>
+      <span class="sobretitulo revelar">Contato</span>
+      <h2 class="titulo-secao revelar">Vamos tornar seu grande dia <em>ainda mais especial?</em></h2>
+      <p class="texto-apoio revelar">Conte como vocês imaginam essa celebração.<br> Nossa equipe criará uma proposta personalizada.</p>
+    </div>
+
+    <LeadForm id="casamentos-form" preset={preset} submitUrl={webhook} class="revelar" />
+  </div>
+</section>
+
+</main>
+
+<!-- ===== LIGHTBOX DA GALERIA ===== -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada da galeria" hidden>
+  <button class="lightbox-fechar" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <button class="btn-seta voltar lightbox-anterior" type="button" aria-label="Foto anterior"><span class="seta" aria-hidden="true"></span></button>
+  <figure class="lightbox-figura">
+    <img id="lightbox-img" alt="">
+    <figcaption id="lightbox-contador"></figcaption>
+  </figure>
+  <button class="btn-seta lightbox-proxima" type="button" aria-label="Próxima foto"><span class="seta" aria-hidden="true"></span></button>
+</div>
+
+<!-- ===== RODAPÉ ===== -->
+<Footer />
+
+
+  <script>
+    import '../scripts/lespai-lp.js';
+    import '../scripts/lespai-form.ts';
+  </script>
+</Base>
