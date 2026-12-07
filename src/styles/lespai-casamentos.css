@@ -1,0 +1,115 @@
+/* ===== Tema claro (casamentos): branco e marfim como base, roxo só como detalhe =====
+   Importado depois de lespai.css. Tudo preso a data-theme="light" para não vazar. */
+html[data-theme="light"] {
+  --cor-marfim: #FBF9F6;
+  --cor-champanhe: #F2EDE7;
+  --cor-ameixa-escura: var(--cor-champanhe);  /* fundo de fotos enquanto carregam */
+  --cor-lilas-acinzentado: #6B6570;           /* texto secundário */
+  --linha-escura: rgba(35, 31, 38, 0.13);
+  color-scheme: light;
+}
+html[data-theme="light"] body { background: var(--cor-branco); color: var(--cor-grafite); }
+html[data-theme="light"] h2 em { color: var(--cor-roxo); }
+html[data-theme="light"] h2 { color: var(--cor-noite); }
+html[data-theme="light"] :focus-visible { outline-color: var(--cor-roxo); }
+
+/* Cabeçalho: logo clara sobre a foto, logo escura quando a barra fica branca */
+html[data-theme="light"] .topo-fixo.solido { background: rgba(255, 255, 255, 0.95); box-shadow: 0 1px 0 var(--linha-escura); }
+html[data-theme="light"] .logo-moldura .logo-escura { display: none; }
+html[data-theme="light"] .topo-fixo.solido .logo-moldura { border-color: rgba(35, 31, 38, 0.45); }
+html[data-theme="light"] .topo-fixo.solido .logo-clara { display: none; }
+html[data-theme="light"] .topo-fixo.solido .logo-escura { display: block; }
+
+/* Hero: véu neutro, grafismos e botão brancos */
+html[data-theme="light"] .hero-midia::after {
+  background:
+    linear-gradient(to top, rgba(30,26,24,.82) 0%, rgba(30,26,24,.42) 45%, rgba(30,26,24,.1) 72%, rgba(30,26,24,.38) 100%),
+    linear-gradient(to right, rgba(30,26,24,.5) 0%, rgba(30,26,24,0) 65%);
+}
+html[data-theme="light"] #topo .circulo { background: rgba(255, 255, 255, 0.14); }
+html[data-theme="light"] #topo h1 em,
+html[data-theme="light"] #topo .sobretitulo { color: var(--cor-branco); }
+html[data-theme="light"] #topo .btn { background: var(--cor-branco); border-color: var(--cor-branco); color: var(--cor-noite); }
+html[data-theme="light"] #topo .btn:hover { background: var(--cor-champanhe); }
+html[data-theme="light"] .btn:not(.btn-contorno):hover { background: var(--cor-ameixa); }
+html[data-theme="light"] #topo .btn:not(.btn-contorno):hover { background: var(--cor-champanhe); }
+
+/* Sobre */
+html[data-theme="light"] .sobre-midia .circulo-ameixa { background: var(--cor-champanhe); }
+html[data-theme="light"] .regioes li { color: var(--cor-grafite); }
+
+/* Seções claras alternadas */
+html[data-theme="light"] .secao-clara,
+html[data-theme="light"] #equipe,
+html[data-theme="light"] #galeria { background: var(--cor-marfim); }
+
+/* Tipos de eventos: de fundo roxo para branco */
+html[data-theme="light"] #tipos-de-eventos { background: var(--cor-branco); color: var(--cor-grafite); }
+html[data-theme="light"] #tipos-de-eventos .sobretitulo,
+html[data-theme="light"] #tipos-de-eventos .texto-apoio { color: var(--cor-lilas-acinzentado); }
+html[data-theme="light"] #tipos-de-eventos h2 em { color: var(--cor-roxo); }
+html[data-theme="light"] .lista-ocasioes,
+html[data-theme="light"] .lista-ocasioes .ocasiao { border-color: var(--linha-escura); }
+html[data-theme="light"] .ocasiao svg { stroke: var(--cor-roxo); }
+html[data-theme="light"] #tipos-de-eventos .btn-seta { border-color: var(--cor-roxo); color: var(--cor-roxo); }
+html[data-theme="light"] #tipos-de-eventos .btn-seta:hover { background: var(--cor-roxo); color: var(--cor-branco); }
+
+/* Equipe */
+html[data-theme="light"] .btn-contorno { color: var(--cor-roxo); border-color: var(--cor-roxo); }
+html[data-theme="light"] .btn-contorno:hover { color: var(--cor-branco); }
+
+/* Feedbacks */
+html[data-theme="light"] #feedbacks { background: var(--cor-branco); }
+html[data-theme="light"] #feedbacks .circulo-feedback { background: var(--cor-champanhe); opacity: 1; }
+html[data-theme="light"] .depoimento { background: var(--cor-marfim); border: 1px solid var(--linha-escura); border-top: 2px solid var(--cor-roxo); }
+html[data-theme="light"] .depoimento .aspas { color: var(--cor-roxo); }
+html[data-theme="light"] .depoimento blockquote { color: var(--cor-grafite); }
+
+/* FAQ e galeria */
+html[data-theme="light"] .lista-faq summary { color: var(--cor-noite); }
+html[data-theme="light"] .lista-faq summary:hover { color: var(--cor-roxo); }
+html[data-theme="light"] #galeria { padding-top: var(--espaco-secao); }
+
+/* Contato e formulário */
+html[data-theme="light"] .contato-midia::after { background: linear-gradient(to right, rgba(255,255,255,.95) 0%, rgba(255,255,255,.86) 45%, rgba(255,255,255,.6) 100%); }
+html[data-theme="light"] #contato .circulo { background: rgba(255, 255, 255, 0.6); }
+html[data-theme="light"] #contato .texto-apoio { color: var(--cor-grafite); }
+html[data-theme="light"] .form-contato { background: rgba(255, 255, 255, 0.96); box-shadow: 0 24px 60px rgba(35, 31, 38, 0.12); }
+html[data-theme="light"] .campo input,
+html[data-theme="light"] .campo select,
+html[data-theme="light"] .campo textarea { background-color: var(--cor-branco); color: var(--cor-noite); border-color: rgba(35, 31, 38, 0.26); }
+html[data-theme="light"] .campo input::placeholder,
+html[data-theme="light"] .campo textarea::placeholder { color: #8A848E; }
+html[data-theme="light"] .campo input:focus,
+html[data-theme="light"] .campo select:focus,
+html[data-theme="light"] .campo textarea:focus { outline-color: var(--cor-roxo); border-color: var(--cor-roxo); }
+html[data-theme="light"] .campo select { background-image: linear-gradient(45deg, transparent 50%, var(--cor-roxo) 50%), linear-gradient(135deg, var(--cor-roxo) 50%, transparent 50%); }
+html[data-theme="light"] .form-erro,
+html[data-theme="light"] .campo .field-error { color: #B3261E; }
+
+/* Calendário (o tema escuro do flatpickr é carregado por lespai-form.ts) */
+html[data-theme="light"] .flatpickr-calendar { background: var(--cor-branco); box-shadow: 0 12px 36px rgba(35, 31, 38, 0.18); }
+html[data-theme="light"] .flatpickr-calendar::before,
+html[data-theme="light"] .flatpickr-calendar::after { display: none; }
+html[data-theme="light"] .flatpickr-calendar .flatpickr-months .flatpickr-month,
+html[data-theme="light"] .flatpickr-calendar .flatpickr-current-month .flatpickr-monthDropdown-months,
+html[data-theme="light"] .flatpickr-calendar .flatpickr-current-month input.cur-year,
+html[data-theme="light"] .flatpickr-calendar .flatpickr-weekdays,
+html[data-theme="light"] .flatpickr-calendar span.flatpickr-weekday { background: var(--cor-branco); color: var(--cor-noite); }
+html[data-theme="light"] .flatpickr-calendar .flatpickr-prev-month svg,
+html[data-theme="light"] .flatpickr-calendar .flatpickr-next-month svg { fill: var(--cor-roxo); }
+html[data-theme="light"] .flatpickr-calendar .flatpickr-day { color: var(--cor-noite); }
+html[data-theme="light"] .flatpickr-calendar .flatpickr-day:hover { background: var(--cor-champanhe); border-color: var(--cor-champanhe); }
+html[data-theme="light"] .flatpickr-calendar .flatpickr-day.flatpickr-disabled,
+html[data-theme="light"] .flatpickr-calendar .flatpickr-day.prevMonthDay,
+html[data-theme="light"] .flatpickr-calendar .flatpickr-day.nextMonthDay { color: #B9B4BD; }
+html[data-theme="light"] .flatpickr-calendar .flatpickr-day.selected { background: var(--cor-roxo); border-color: var(--cor-roxo); color: var(--cor-branco); }
+
+/* Rodapé */
+html[data-theme="light"] .rodape { background: var(--cor-branco); }
+/* Logo Dmove é feita para fundo escuro: inverte o branco mantendo o vermelho */
+html[data-theme="light"] .rodape-dev img { filter: invert(1) hue-rotate(180deg); }
+
+/* A foto ampliada continua em fundo escuro */
+html[data-theme="light"] .lightbox { --cor-lilas-acinzentado: #C9BBD6; }
+html[data-theme="light"] .lightbox :focus-visible { outline-color: var(--cor-lilas); }

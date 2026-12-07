@@ -4,6 +4,7 @@ import LeadForm from '../components/LeadForm.astro';
 import Footer from '../components/Footer.astro';
 import config from '../../config.json';
 import '../styles/lespai.css';
+import '../styles/lespai-casamentos.css';
 
 const P = config.media.cdn_base + '/photos';
 const V = config.media.cdn_base + '/videos';
@@ -42,10 +43,11 @@ const galeria = [
 <Base
   title="Catering para Casamentos | L’Espai Banqueteria"
   description="Catering exclusivo para casamentos, do mini wedding às grandes celebrações. Menus autorais sob medida em São Paulo, Alphaville, Campinas e outras regiões do estado."
-  canonical={`https://${config.domain}/casamentos`}
+  canonical={`https://${config.domain}/catering-casamentos`}
   ogImage={`${M}-hero.webp`}
   favicon={`${P}/favicon.webp`}
   hideWhatsApp={true}
+  theme="light"
 >
   <Fragment slot="head">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -57,7 +59,8 @@ const galeria = [
 <header class="topo-fixo" id="cabecalho">
   <div class="wrap">
     <a class="logo-moldura" href="#topo" aria-label="L’Espai Banqueteria, voltar ao início">
-      <img src={`${P}/lespai-logo-negativo.svg`} alt="L’Espai Banqueteria" width="738" height="374">
+      <img class="logo-clara" src={`${P}/lespai-logo-negativo.svg`} alt="L’Espai Banqueteria" width="738" height="374">
+      <img class="logo-escura" src="/lespai-logo-positivo.svg" alt="L’Espai Banqueteria" width="738" height="374">
     </a>
     <div class="menu">
       <a class="btn" href="#contato">Solicite uma proposta</a>
@@ -364,7 +367,7 @@ const galeria = [
 </div>
 
 <!-- ===== RODAPÉ ===== -->
-<Footer />
+<Footer logo="/lespai-logo-positivo.svg" />
 
 
   <script>

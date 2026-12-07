@@ -1,6 +1,6 @@
 ---
 import config from '../../config.json';
-const logo = `${config.media.cdn_base}/photos/lespai-logo-negativo.svg`;
+const { logo = `${config.media.cdn_base}/photos/lespai-logo-negativo.svg` } = Astro.props;
 const logoDmove = 'https://media.dmove.com.br/clients/dmove/photos/logo-dmove.webp';
 ---
 
