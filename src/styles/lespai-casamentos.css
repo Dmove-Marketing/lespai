@@ -122,7 +122,8 @@ br.quebra-mobile, br.quebra-lg { display: none; }
 @media (max-width: 640px) { br.quebra-mobile { display: inline; } }
 @media (min-width: 1081px) {
   br.quebra-lg { display: inline; }
-  html[data-theme="light"] .sobre-texto .texto-apoio { max-width: none; }
+  html[data-theme="light"] .sobre-texto .texto-apoio,
+  html[data-theme="light"] #topo .hero-texto { max-width: none; }
 }
 
 /* ===== Equipe: fotos alinhadas ao topo do texto no desktop; botão abaixo das fotos no celular ===== */
