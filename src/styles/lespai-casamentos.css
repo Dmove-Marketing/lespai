@@ -27,7 +27,7 @@ html[data-theme="light"] .hero-midia::after {
     linear-gradient(to right, rgba(30,26,24,.5) 0%, rgba(30,26,24,0) 65%);
 }
 html[data-theme="light"] #topo .circulo { background: rgba(255, 255, 255, 0.14); }
-html[data-theme="light"] #topo h1 em,
+html[data-theme="light"] #topo h1 em { color: #CBB0E6; }
 html[data-theme="light"] #topo .sobretitulo { color: var(--cor-branco); }
 html[data-theme="light"] #topo .btn { background: var(--cor-branco); border-color: var(--cor-branco); color: var(--cor-noite); }
 html[data-theme="light"] #topo .btn:hover { background: var(--cor-champanhe); }
@@ -35,7 +35,7 @@ html[data-theme="light"] .btn:not(.btn-contorno):hover { background: var(--cor-a
 html[data-theme="light"] #topo .btn:not(.btn-contorno):hover { background: var(--cor-champanhe); }
 
 /* Sobre */
-html[data-theme="light"] .sobre-midia .circulo-ameixa { background: var(--cor-champanhe); }
+html[data-theme="light"] .sobre-midia .circulo-ameixa { background: #E9DFF3; }
 html[data-theme="light"] .regioes li { color: var(--cor-grafite); }
 
 /* Seções claras alternadas */
@@ -70,10 +70,13 @@ html[data-theme="light"] .lista-faq summary { color: var(--cor-noite); }
 html[data-theme="light"] .lista-faq summary:hover { color: var(--cor-roxo); }
 html[data-theme="light"] #galeria { padding-top: var(--espaco-secao); }
 
-/* Contato e formulário */
-html[data-theme="light"] .contato-midia::after { background: linear-gradient(to right, rgba(255,255,255,.95) 0%, rgba(255,255,255,.86) 45%, rgba(255,255,255,.6) 100%); }
-html[data-theme="light"] #contato .circulo { background: rgba(255, 255, 255, 0.6); }
-html[data-theme="light"] #contato .texto-apoio { color: var(--cor-grafite); }
+/* Contato e formulário: foto sob uma película roxa uniforme */
+html[data-theme="light"] .contato-midia::after { background: rgba(104, 70, 134, 0.72); }
+html[data-theme="light"] #contato .circulo { background: rgba(255, 255, 255, 0.12); }
+html[data-theme="light"] #contato h2,
+html[data-theme="light"] #contato h2 em,
+html[data-theme="light"] #contato .sobretitulo,
+html[data-theme="light"] #contato .texto-apoio { color: var(--cor-branco); }
 html[data-theme="light"] .form-contato { background: rgba(255, 255, 255, 0.96); box-shadow: 0 24px 60px rgba(35, 31, 38, 0.12); }
 html[data-theme="light"] .campo input,
 html[data-theme="light"] .campo select,
@@ -113,3 +116,50 @@ html[data-theme="light"] .rodape-dev img { filter: invert(1) hue-rotate(180deg);
 /* A foto ampliada continua em fundo escuro */
 html[data-theme="light"] .lightbox { --cor-lilas-acinzentado: #C9BBD6; }
 html[data-theme="light"] .lightbox :focus-visible { outline-color: var(--cor-lilas); }
+
+/* ===== Quebras de linha pontuais ===== */
+br.quebra-mobile, br.quebra-lg { display: none; }
+@media (max-width: 640px) { br.quebra-mobile { display: inline; } }
+@media (min-width: 1081px) {
+  br.quebra-lg { display: inline; }
+  html[data-theme="light"] .sobre-texto .texto-apoio { max-width: none; }
+}
+
+/* ===== Equipe: fotos alinhadas ao topo do texto no desktop; botão abaixo das fotos no celular ===== */
+@media (min-width: 901px) {
+  html[data-theme="light"] .grade-equipe { grid-template-areas: "titulo mosaico" "texto mosaico"; grid-template-rows: auto 1fr; align-items: start; }
+  html[data-theme="light"] #equipe h2 { white-space: normal; font-size: clamp(34px, 3.8vw, 52px); }
+}
+@media (max-width: 900px) {
+  html[data-theme="light"] .grade-equipe { grid-template-areas: "titulo" "texto" "mosaico" "botao"; }
+  html[data-theme="light"] .equipe-texto { display: contents; }
+  html[data-theme="light"] .equipe-texto .texto-apoio { grid-area: texto; text-align: center; }
+  html[data-theme="light"] .equipe-texto .btn { grid-area: botao; justify-self: center; margin-top: 0; }
+}
+
+/* ===== Galeria: cabeçalho centralizado ===== */
+html[data-theme="light"] #galeria .cabecalho-secao { flex-direction: column; align-items: center; text-align: center; gap: 20px; }
+html[data-theme="light"] #galeria .cabecalho-secao .texto-apoio { max-width: none; margin-left: auto; margin-right: auto; }
+
+/* ===== Feedbacks animados: entram um a um, flutuam de leve e sobem no hover ===== */
+.js .grade-feedbacks--quatro.revelar { opacity: 1; transform: none; }
+.js .grade-feedbacks--quatro .depoimento { opacity: 0; translate: 0 48px; transition: opacity .8s ease, translate .8s cubic-bezier(.2,.7,.2,1), scale .35s ease, box-shadow .35s ease; }
+.js .grade-feedbacks--quatro.visivel .depoimento { opacity: 1; translate: 0 0; }
+.js .grade-feedbacks--quatro .depoimento:nth-child(2) { transition-delay: .18s, .18s, 0s, 0s; }
+.js .grade-feedbacks--quatro .depoimento:nth-child(3) { transition-delay: .36s, .36s, 0s, 0s; }
+.js .grade-feedbacks--quatro .depoimento:nth-child(4) { transition-delay: .54s, .54s, 0s, 0s; }
+@keyframes flutuar { from { transform: translateY(-5px); } to { transform: translateY(5px); } }
+@media (min-width: 641px) {
+  .grade-feedbacks--quatro .depoimento { animation: flutuar 4.5s ease-in-out infinite alternate; }
+  .grade-feedbacks--quatro .depoimento:nth-child(2) { animation-delay: -1.5s; }
+  .grade-feedbacks--quatro .depoimento:nth-child(3) { animation-delay: -3s; }
+  .grade-feedbacks--quatro .depoimento:nth-child(4) { animation-delay: -4.5s; }
+  .grade-feedbacks--quatro .depoimento:hover { animation-play-state: paused; scale: 1.02; box-shadow: 0 18px 44px rgba(35, 31, 38, 0.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .grade-feedbacks--quatro .depoimento { opacity: 1; translate: none; transition: none; }
+  .grade-feedbacks--quatro .depoimento { animation: none; }
+}
+
+/* Hero: mantém as 3 linhas do título em telas estreitas */
+@media (max-width: 640px) { html[data-theme="light"] #topo h1 { font-size: min(44px, 11vw); } }
