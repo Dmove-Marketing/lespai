@@ -1,14 +1,20 @@
 ---
 import config from '../../config.json';
-const { logo = `${config.media.cdn_base}/photos/lespai-logo-negativo.svg` } = Astro.props;
+const {
+  logo = `${config.media.cdn_base}/photos/lespai-logo-negativo.svg`,
+  logoAlt = 'L’Espai Banqueteria',
+  logoWidth = 738,
+  logoHeight = 374,
+  copyright = 'Copyright © 2026 L’Espai Banqueteria - Todos os direitos reservados',
+} = Astro.props;
 const logoDmove = 'https://media.dmove.com.br/clients/dmove/photos/logo-dmove.webp';
 ---
 
 <footer class="rodape">
   <div class="wrap">
-    <img src={logo} alt="L’Espai Banqueteria" width="738" height="374" loading="lazy" />
+    <img src={logo} alt={logoAlt} width={logoWidth} height={logoHeight} loading="lazy" />
     <div class="rodape-info">
-      <p>Copyright © 2026 L’Espai Banqueteria - Todos os direitos reservados</p>
+      <p>{copyright}</p>
       <p class="rodape-dev">
         Desenvolvido por:
         <a href="https://dmove.com.br" target="_blank" rel="noopener" aria-label="Dmove">

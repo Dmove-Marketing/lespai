@@ -1,0 +1,180 @@
+/* ===== Trencadís (aniversários): identidade visual do cliente =====
+   Mulish (Light nos títulos, Bold Italic nos destaques, ExtraLight nos subtítulos),
+   branco, preto, amarelo #f1d01c e vermelho #cb262d. Importado depois de lespai.css;
+   tudo preso a data-theme="trencadis" para não vazar para as outras LPs. */
+@font-face { font-family: "Mulish"; src: url("/fonts/Mulish-ExtraLight.ttf") format("truetype"); font-weight: 200; font-style: normal; font-display: swap; }
+@font-face { font-family: "Mulish"; src: url("/fonts/Mulish-Light.ttf") format("truetype"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Mulish"; src: url("/fonts/Mulish-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Mulish"; src: url("/fonts/Mulish-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Mulish"; src: url("/fonts/Mulish-BoldItalic.ttf") format("truetype"); font-weight: 700; font-style: italic; font-display: swap; }
+
+html[data-theme="trencadis"] {
+  --tr-amarelo: #f1d01c;
+  --tr-vermelho: #cb262d;
+  --tr-preto: #0f0d0d;
+  --tr-grafite: #1b1818;
+
+  --cor-roxo: var(--tr-amarelo);       /* acento principal (botões, setas) */
+  --cor-noite: var(--tr-preto);
+  --cor-ameixa: var(--tr-grafite);
+  --cor-ameixa-escura: #1b1818;
+  --cor-lilas: var(--tr-amarelo);      /* destaques em itálico sobre escuro */
+  --cor-lilas-acinzentado: #d6d0cc;    /* texto secundário sobre escuro */
+  --cor-nevoa: #ffffff;
+  --cor-cinza-quente: #4a4543;
+  --linha-escura: rgba(255, 255, 255, 0.16);
+  --circulo-roxo: rgba(241, 208, 28, 0.18);
+  --fonte-titulo: "Mulish", "Helvetica Neue", Arial, sans-serif;
+  --fonte-texto: "Mulish", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;
+}
+html[data-theme="trencadis"] body { background: var(--tr-preto); }
+html[data-theme="trencadis"] h1,
+html[data-theme="trencadis"] h2,
+html[data-theme="trencadis"] h3 { font-family: var(--fonte-titulo); font-weight: 300; letter-spacing: -0.01em; }
+html[data-theme="trencadis"] h1 em,
+html[data-theme="trencadis"] h2 em { font-style: italic; font-weight: 700; color: var(--tr-amarelo); }
+html[data-theme="trencadis"] .titulo-secao { font-size: clamp(32px, 3.9vw, 52px); line-height: 1.12; }
+html[data-theme="trencadis"] .texto-apoio { font-weight: 300; }
+html[data-theme="trencadis"] :focus-visible { outline-color: var(--tr-amarelo); }
+
+/* Botões: amarelo com texto preto */
+html[data-theme="trencadis"] .btn { background: var(--tr-amarelo); border-color: var(--tr-amarelo); color: var(--tr-preto); font-weight: 700; }
+html[data-theme="trencadis"] .btn:hover { background: #ffffff; border-color: #ffffff; }
+html[data-theme="trencadis"] .btn-contorno { background: transparent; color: #ffffff; border-color: rgba(255,255,255,.7); }
+html[data-theme="trencadis"] .btn-contorno:hover { background: var(--tr-amarelo); border-color: var(--tr-amarelo); color: var(--tr-preto); }
+
+/* Cabeçalho */
+html[data-theme="trencadis"] .topo-fixo.solido { background: rgba(15, 13, 13, 0.94); }
+html[data-theme="trencadis"] .logo-moldura { border: 0; padding: 0; }
+html[data-theme="trencadis"] .logo-moldura img { width: 150px; }
+
+/* Grafismo de triângulos (canto da marca) */
+html[data-theme="trencadis"] .canto { position: absolute; top: 0; right: 0; z-index: 1; width: clamp(180px, 30vw, 460px); height: auto; transform: scaleX(-1); pointer-events: none; }
+
+/* Hero */
+html[data-theme="trencadis"] #topo h1 { font-size: clamp(40px, 5.6vw, 80px); line-height: 1.06; max-width: 13em; }
+html[data-theme="trencadis"] .hero-midia::after {
+  background:
+    linear-gradient(to top, rgba(10,8,8,.9) 0%, rgba(10,8,8,.55) 40%, rgba(10,8,8,.2) 70%, rgba(10,8,8,.45) 100%),
+    linear-gradient(to right, rgba(10,8,8,.55) 0%, rgba(10,8,8,0) 65%);
+}
+html[data-theme="trencadis"] #topo .hero-texto { font-weight: 200; font-size: clamp(19px, 1.7vw, 23px); max-width: 30em; color: #ffffff; }
+
+/* Sobre */
+html[data-theme="trencadis"] .sobre-texto .texto-apoio { max-width: 34em; }
+html[data-theme="trencadis"] .sobre-midia .circulo-ameixa { background: var(--tr-vermelho); }
+
+/* Seções claras (Ambientes e Galeria): fundo branco, texto preto, destaque vermelho */
+html[data-theme="trencadis"] .secao-clara { background: #ffffff; color: var(--tr-preto); }
+html[data-theme="trencadis"] .secao-clara h2 { color: var(--tr-preto); }
+html[data-theme="trencadis"] .secao-clara h2 em { color: var(--tr-vermelho); }
+html[data-theme="trencadis"] .secao-clara .texto-apoio { color: #4a4543; font-weight: 300; }
+html[data-theme="trencadis"] .secao-clara :focus-visible { outline-color: var(--tr-vermelho); }
+
+/* Ambientes */
+html[data-theme="trencadis"] #ambientes { padding: var(--espaco-secao) 0; overflow: hidden; }
+html[data-theme="trencadis"] #ambientes .cabecalho-centro { text-align: center; margin: 0 auto; }
+html[data-theme="trencadis"] #ambientes .texto-apoio { margin-left: auto; margin-right: auto; }
+html[data-theme="trencadis"] #ambientes .btn-seta { border-color: var(--tr-preto); color: var(--tr-preto); }
+html[data-theme="trencadis"] #ambientes .btn-seta:hover { background: var(--tr-preto); color: #ffffff; }
+html[data-theme="trencadis"] #ambientes .carrossel-trilho figure { background: #eeeae6; }
+
+/* Gastronomia */
+html[data-theme="trencadis"] #gastronomia { padding: var(--espaco-secao) 0; overflow: hidden; background: var(--tr-preto); }
+.grade-gastronomia { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(40px, 7vw, 104px); align-items: center; }
+html[data-theme="trencadis"] .gastronomia-texto .texto-apoio { max-width: 32em; margin-top: 28px; }
+html[data-theme="trencadis"] .gastronomia-texto .btn { margin-top: 40px; }
+
+/* Feedbacks: faixa vermelha com cartões pretos */
+html[data-theme="trencadis"] #feedbacks { background: var(--tr-vermelho); }
+html[data-theme="trencadis"] .depoimento { background: var(--tr-preto); border-top: 2px solid var(--tr-amarelo); }
+html[data-theme="trencadis"] .depoimento .aspas { color: var(--tr-amarelo); }
+html[data-theme="trencadis"] .depoimento blockquote { font-family: var(--fonte-texto); font-size: 19px; line-height: 1.5; font-weight: 300; color: #ffffff; }
+html[data-theme="trencadis"] .depoimento cite { color: var(--tr-amarelo); font-weight: 700; }
+
+/* Feedbacks animados: entram um a um, flutuam de leve e sobem no hover */
+.js .grade-feedbacks--animada.revelar { opacity: 1; transform: none; }
+.js .grade-feedbacks--animada .depoimento { opacity: 0; translate: 0 48px; transition: opacity .8s ease, translate .8s cubic-bezier(.2,.7,.2,1), scale .35s ease, box-shadow .35s ease; }
+.js .grade-feedbacks--animada.visivel .depoimento { opacity: 1; translate: 0 0; }
+.js .grade-feedbacks--animada .depoimento:nth-child(2) { transition-delay: .18s, .18s, 0s, 0s; }
+.js .grade-feedbacks--animada .depoimento:nth-child(3) { transition-delay: .36s, .36s, 0s, 0s; }
+@keyframes flutuar-tr { from { transform: translateY(-5px); } to { transform: translateY(5px); } }
+@media (min-width: 641px) {
+  .grade-feedbacks--animada .depoimento { animation: flutuar-tr 4.5s ease-in-out infinite alternate; }
+  .grade-feedbacks--animada .depoimento:nth-child(2) { animation-delay: -1.5s; }
+  .grade-feedbacks--animada .depoimento:nth-child(3) { animation-delay: -3s; }
+  .grade-feedbacks--animada .depoimento:hover { animation-play-state: paused; scale: 1.02; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .grade-feedbacks--animada .depoimento { opacity: 1; translate: none; transition: none; }
+  .grade-feedbacks--animada .depoimento { animation: none; }
+}
+
+/* FAQ */
+html[data-theme="trencadis"] .lista-faq summary { color: #ffffff; font-weight: 300; }
+html[data-theme="trencadis"] .lista-faq summary:hover { color: var(--tr-amarelo); }
+
+/* Galeria: 8 fotos paisagem e 4 retrato, mosaico 4 × 6 sem vãos (desktop) */
+html[data-theme="trencadis"] #galeria { padding: var(--espaco-secao) 0; }
+html[data-theme="trencadis"] #galeria .cabecalho-secao { flex-direction: column; align-items: center; text-align: center; gap: 20px; }
+html[data-theme="trencadis"] #galeria .cabecalho-secao .texto-apoio { max-width: none; margin-left: auto; margin-right: auto; }
+html[data-theme="trencadis"] .grade-galeria li { background: #eeeae6; }
+html[data-theme="trencadis"] .grade-galeria .foco-topo img { object-position: 50% 30%; }
+@media (min-width: 641px) {
+  html[data-theme="trencadis"] .grade-galeria--trencadis { grid-auto-rows: clamp(150px, 18vw, 250px); }
+  .grade-galeria--trencadis li:nth-child(1)  { grid-area: 1 / 1 / 3 / 2; }
+  .grade-galeria--trencadis li:nth-child(2)  { grid-area: 1 / 2 / 2 / 4; }
+  .grade-galeria--trencadis li:nth-child(3)  { grid-area: 2 / 2 / 3 / 4; }
+  .grade-galeria--trencadis li:nth-child(4)  { grid-area: 1 / 4 / 3 / 5; }
+  .grade-galeria--trencadis li:nth-child(5)  { grid-area: 3 / 1 / 4 / 3; }
+  .grade-galeria--trencadis li:nth-child(6)  { grid-area: 3 / 3 / 4 / 5; }
+  .grade-galeria--trencadis li:nth-child(7)  { grid-area: 4 / 1 / 5 / 3; }
+  .grade-galeria--trencadis li:nth-child(8)  { grid-area: 4 / 3 / 5 / 5; }
+  .grade-galeria--trencadis li:nth-child(9)  { grid-area: 5 / 1 / 7 / 2; }
+  .grade-galeria--trencadis li:nth-child(10) { grid-area: 5 / 2 / 6 / 4; }
+  .grade-galeria--trencadis li:nth-child(11) { grid-area: 5 / 4 / 7 / 5; }
+  .grade-galeria--trencadis li:nth-child(12) { grid-area: 6 / 2 / 7 / 4; }
+}
+
+/* Contato: foto sob uma película escura uniforme */
+html[data-theme="trencadis"] .contato-midia::after { background: rgba(10, 8, 8, 0.78); }
+html[data-theme="trencadis"] #contato .texto-apoio { color: #ffffff; font-weight: 300; }
+html[data-theme="trencadis"] .form-contato { background: rgba(15, 13, 13, 0.9); border-color: rgba(255,255,255,.18); }
+html[data-theme="trencadis"] .campo label { color: #d6d0cc; font-weight: 400; }
+html[data-theme="trencadis"] .campo input,
+html[data-theme="trencadis"] .campo select,
+html[data-theme="trencadis"] .campo textarea { background-color: #1b1818; color: #ffffff; border-color: rgba(255,255,255,.35); border-radius: 0; }
+html[data-theme="trencadis"] .campo input::placeholder,
+html[data-theme="trencadis"] .campo textarea::placeholder { color: #9a938f; }
+html[data-theme="trencadis"] .campo input:focus,
+html[data-theme="trencadis"] .campo select:focus,
+html[data-theme="trencadis"] .campo textarea:focus { outline-color: var(--tr-amarelo); border-color: var(--tr-amarelo); }
+html[data-theme="trencadis"] .form-sucesso p { color: #d6d0cc; }
+
+/* Calendário (tema escuro do flatpickr com o amarelo da marca) */
+html[data-theme="trencadis"] .flatpickr-day.selected,
+html[data-theme="trencadis"] .flatpickr-day.selected:hover { background: var(--tr-amarelo); border-color: var(--tr-amarelo); color: var(--tr-preto); }
+html[data-theme="trencadis"] .flatpickr-day.today { border-color: var(--tr-amarelo); }
+
+/* Rodapé */
+html[data-theme="trencadis"] .rodape { background: var(--tr-preto); }
+html[data-theme="trencadis"] .rodape img:first-child { width: 150px; }
+
+/* ===== Responsivo ===== */
+@media (max-width: 900px) {
+  .grade-gastronomia { grid-template-columns: 1fr; }
+  html[data-theme="trencadis"] .gastronomia-texto { text-align: center; }
+  html[data-theme="trencadis"] .gastronomia-texto .texto-apoio { margin-left: auto; margin-right: auto; }
+  html[data-theme="trencadis"] .canto { width: clamp(150px, 38vw, 260px); }
+}
+@media (max-width: 640px) {
+  html[data-theme="trencadis"] #topo h1 { font-size: min(40px, 10.6vw); }
+  html[data-theme="trencadis"] .logo-moldura img { width: 118px; }
+  html[data-theme="trencadis"] .depoimento blockquote { font-size: 17px; }
+}
+
+/* Mosaico da gastronomia mais compacto e subtítulo do topo um pouco mais largo */
+html[data-theme="trencadis"] .grade-gastronomia .mosaico-equipe figure { aspect-ratio: 3 / 4; }
+html[data-theme="trencadis"] #topo .hero-texto { max-width: 34em; }
+.grade-gastronomia .mosaico-equipe { grid-area: auto; }

@@ -12,6 +12,7 @@ interface HubEntry { label?: string; img?: string; hidden?: boolean; order?: num
 const overrides: Record<string, HubEntry> = {
   'eventos-corporativos': { label: 'Eventos Corporativos', img: `${P}/lespai-cateringcorporativo-hero.webp`, order: 1 },
   'catering-casamentos': { label: 'Casamentos', img: `${P}/lespai-cateringcasamentos-hero.webp`, order: 2 },
+  'trencadis-aniversarios': { label: 'Aniversários no Trencadís', img: `${P}/lespai-trencadisaniversarios-hero.webp`, order: 3 },
   bio: { label: 'BIO', img: `${P}/lespai-cateringcorporativo-tiposdeeventos5.webp`, order: 99 },
   // 404: { hidden: true },
 };

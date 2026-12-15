@@ -1,0 +1,276 @@
+---
+import Base from '../layouts/Base.astro';
+import LeadForm from '../components/LeadForm.astro';
+import Footer from '../components/Footer.astro';
+import config from '../../config.json';
+import '../styles/lespai.css';
+import '../styles/lespai-trencadis.css';
+
+const P = config.media.cdn_base + '/photos';
+const V = config.media.cdn_base + '/videos';
+const M = `${P}/lespai-trencadisaniversarios`;
+const preset = config.forms['trencadis-form'].preset;
+const webhook = config.forms['trencadis-form'].webhooks[0];
+
+const ambientes = [
+  { n: 1, w: 1400, h: 938, alt: 'Salão do Trencadís com mesas postas, parede de tijolos e mural colorido' },
+  { n: 4, w: 1400, h: 1866, alt: 'Bar do Trencadís com bancada de mosaico, bancos de metal e plantas' },
+  { n: 2, w: 1400, h: 964, alt: 'Área externa com mesas sob as árvores' },
+  { n: 8, w: 1400, h: 1866, alt: 'Pátio com mesas de madeira e mural de arte urbana' },
+  { n: 5, w: 1400, h: 932, alt: 'Salão com mural do polvo, cadeiras de madeira e luminárias de cobre' },
+  { n: 7, w: 1400, h: 1866, alt: 'Salão de tijolos à vista com mesas, tapete e plantas' },
+  { n: 3, w: 1400, h: 788, alt: 'Mezanino com lounge, poltronas de vime e sofás' },
+  { n: 6, w: 1400, h: 934, alt: 'Salão com janela para a rua, mesas de madeira e parede de tijolos' },
+];
+
+const gastronomia = [
+  [
+    { n: 3, w: 1400, h: 2100, alt: 'Salada de polvo e grãos em travessa de cerâmica com flores' },
+    { n: 1, w: 1400, h: 2100, alt: 'Tartare de carne servido em bowls brancos' },
+  ],
+  [
+    { n: 2, w: 1400, h: 2100, alt: 'Taças com camarões empanados e creme' },
+    { n: 5, w: 1400, h: 2100, alt: 'Mesa de buffet com frios, queijos e saladas' },
+  ],
+  [
+    { n: 4, w: 1400, h: 2100, alt: 'Bowls de tartare e crocante sobre prato branco' },
+    { n: 6, w: 1170, h: 780, alt: 'Bolinhos crocantes com maionese de ervas em prato de cerâmica' },
+  ],
+];
+
+// Mosaico 4 × 6: a ordem importa (posições 1, 4, 9 e 11 são retratos)
+const galeria = [
+  { n: 1, classe: 'retrato', w: 1400, h: 2100, alt: 'Prato de polvo com grãos e vegetais' },
+  { n: 4, classe: 'paisagem', w: 1170, h: 780, alt: 'Convidados reunidos perto da cozinha aberta' },
+  { n: 12, classe: 'paisagem', w: 1400, h: 934, alt: 'Visitantes na galeria de arte do Trencadís' },
+  { n: 2, classe: 'retrato', w: 1400, h: 2302, alt: 'Drink de laranja e peixe grelhado sobre a mesa' },
+  { n: 5, classe: 'paisagem foco-topo', w: 1170, h: 780, alt: 'Grupo de convidados comemorando no Trencadís' },
+  { n: 9, classe: 'paisagem foco-topo', w: 1400, h: 934, alt: 'Foto de grupo no salão com luz azul' },
+  { n: 10, classe: 'paisagem foco-topo', w: 1400, h: 934, alt: 'Amigos reunidos à mesa em frente ao mural' },
+  { n: 6, classe: 'paisagem', w: 1170, h: 780, alt: 'Clientes no bar do Trencadís' },
+  { n: 3, classe: 'retrato', w: 1400, h: 2100, alt: 'Bolinhos crocantes com creme e ervas' },
+  { n: 11, classe: 'paisagem', w: 1400, h: 934, alt: 'Dois amigos conversando no balcão do salão' },
+  { n: 8, classe: 'retrato', w: 1400, h: 2100, alt: 'Amigas tirando selfie com taças na mão' },
+  { n: 7, classe: 'paisagem', w: 1400, h: 934, alt: 'Duas convidadas tirando selfie no salão' },
+];
+
+const faq = [
+  ['Que tipos de aniversário podem ser realizados no Trencadís?', 'O espaço recebe diferentes formatos de comemoração, de encontros intimistas a festas maiores.'],
+  ['Onde fica o Trencadís?', 'Estamos em Baixo Pinheiros, na cidade de São Paulo.'],
+  ['O Trencadís oferece serviço de gastronomia?', 'Sim. Temos uma parceria com a L’Espai Banqueteria, que desenvolve menus personalizados para cada ocasião.'],
+  ['Posso contratar outros fornecedores?', 'Trabalhamos com fornecedores parceiros e podemos apresentar possibilidades para sua comemoração.'],
+  ['Como solicitar uma proposta?', 'Preencha o formulário e nossa equipe entrará em contato para conversar sobre seu aniversário.'],
+];
+---
+
+<Base
+  title="Aniversários no Trencadís | Espaço de eventos em Pinheiros"
+  description="Celebre seu aniversário em um espaço cheio de personalidade, com arte, arquitetura e a gastronomia autoral do L’Espai, em Baixo Pinheiros, São Paulo."
+  canonical={`https://${config.domain}/trencadis-aniversarios`}
+  ogImage={`${M}-hero.webp`}
+  favicon={`${P}/favicon.webp`}
+  hideWhatsApp={true}
+  theme="trencadis"
+>
+  <Fragment slot="head">
+    <link rel="preload" href="/fonts/Mulish-Light.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/fonts/Mulish-BoldItalic.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" as="image" href={`${M}-hero.webp`} fetchpriority="high" />
+  </Fragment>
+
+<header class="topo-fixo" id="cabecalho">
+  <div class="wrap">
+    <a class="logo-moldura" href="#topo" aria-label="Trencadís Eventos, voltar ao início">
+      <img src="/trencadis/logo-branco.svg" alt="Trencadís Eventos" width="631" height="202">
+    </a>
+    <div class="menu">
+      <a class="btn" href="#contato">Solicite uma proposta</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="topo">
+  <div class="hero-midia">
+    <img src={`${M}-hero.webp`} alt="Salão do Trencadís com mesas postas, parede de tijolos e mural colorido de polvo" width="1920" height="990" fetchpriority="high">
+  </div>
+  <img class="canto canto-topo" src="/trencadis/canto.svg" alt="" aria-hidden="true" width="1080" height="1080">
+  <div class="wrap">
+    <div class="hero-conteudo">
+      <h1 class="revelar">Celebre em um espaço cheio <em>de personalidade</em></h1>
+      <p class="hero-texto revelar">Arte, arquitetura e ambientes singulares para sua festa de aniversário</p>
+      <a class="btn revelar" href="#sobre">Conheça o Trencadís</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOBRE ===== -->
+<section class="sobre" id="sobre">
+  <div class="wrap grade-sobre">
+    <div class="sobre-texto">
+      <h2 class="titulo-secao revelar">Um espaço onde a arte <em>faz parte de tudo</em></h2>
+      <div class="texto-apoio revelar">
+        <p>Localizado em Baixo Pinheiros, o Trencadís recebe celebrações em uma atmosfera urbana e acolhedora, marcada pela arquitetura industrial, elementos rústicos e intervenções artísticas.</p>
+        <p>A galeria, com exposições mensais, completa esse cenário com novas expressões e referências para cada ocasião.</p>
+      </div>
+    </div>
+    <div class="sobre-midia revelar">
+      <span class="circulo-ameixa" aria-hidden="true"></span>
+      <video data-lazy-video data-src={`${V}/lespai-trencadisaniversarios-sobre.mp4`} poster={`${M}-sobre-poster.webp`} muted loop playsinline preload="none" aria-label="Vídeo do Trencadís: salão, bar, luminárias e mural do espaço"></video>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AMBIENTES ===== -->
+<section class="ambientes secao-clara" id="ambientes">
+  <div class="wrap">
+    <div class="cabecalho-centro">
+      <h2 class="titulo-secao revelar">Diferentes ambientes <em>em um só lugar</em></h2>
+      <p class="texto-apoio revelar">Cada cenário revela um novo jeito de aproveitar a comemoração</p>
+    </div>
+  </div>
+
+  <div class="carrossel revelar" aria-roledescription="carrossel" aria-label="Ambientes do Trencadís">
+    <div class="carrossel-janela">
+    <div class="carrossel-trilho" id="carrossel-ambientes">
+      {ambientes.map((f) => (
+        <figure><img src={`${M}-ambientes${f.n}.webp`} alt={f.alt} width={f.w} height={f.h} loading="lazy"></figure>
+      ))}
+    </div>
+    </div>
+    <div class="wrap carrossel-controles">
+      <button class="btn-seta voltar" type="button" data-direcao="-1" aria-label="Fotos anteriores"><span class="seta" aria-hidden="true"></span></button>
+      <button class="btn-seta" type="button" data-direcao="1" aria-label="Próximas fotos"><span class="seta" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GASTRONOMIA ===== -->
+<section class="gastronomia" id="gastronomia">
+  <div class="wrap grade-gastronomia">
+    <div class="gastronomia-texto">
+      <h2 class="titulo-secao revelar">A excelência de Trencadís com a <em>gastronomia do L’Espai</em></h2>
+      <p class="texto-apoio revelar">Surpreenda seus convidados com uma gastronomia autoral, criada por chefs renomados sob o comando do chef Diego Cerqueira</p>
+      <a class="btn revelar" href="#contato">Conheça a parceria</a>
+    </div>
+    <div class="mosaico-equipe revelar">
+      {gastronomia.map((coluna) => (
+        <div class="coluna">
+          {coluna.map((f) => (
+            <figure><img src={`${M}-gastronomia${f.n}.webp`} alt={f.alt} width={f.w} height={f.h} loading="lazy"></figure>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEEDBACKS ===== -->
+<section class="feedbacks" id="feedbacks">
+  <div class="wrap">
+    <h2 class="visualmente-oculto">Feedbacks de clientes</h2>
+    <ul class="grade-feedbacks grade-feedbacks--animada revelar">
+      <li class="depoimento">
+        <div>
+          <div class="aspas" aria-hidden="true">“</div>
+          <blockquote><p>Fizemos um evento no Trencadís e foi maravilhoso! Comida excelente, espaço lindo, super bem cuidado e com uma estrutura que atende muito bem. Faremos novamente com certeza!</p></blockquote>
+        </div>
+        <cite>Caroline Vellardi</cite>
+      </li>
+      <li class="depoimento">
+        <div>
+          <div class="aspas" aria-hidden="true">“</div>
+          <blockquote><p>Fui em um evento com menu degustação e amei! Comida maravilhosa, espaço lindo e intimista. Foi uma ótima experiência!</p></blockquote>
+        </div>
+        <cite>Matheus Maia</cite>
+      </li>
+      <li class="depoimento">
+        <div>
+          <div class="aspas" aria-hidden="true">“</div>
+          <blockquote><p>Fiz uma festa no espaço e adorei tudo! Eu e meus convidados fomos muito bem atendidos, o lugar é muito legal e descolado, a comida estava deliciosa e o staff super educado e prestativo. Recomendo!</p></blockquote>
+        </div>
+        <cite>Maria Beatriz</cite>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== PARALAX ===== -->
+<section class="paralax" id="paralax" aria-label="Salão do Trencadís">
+  <img src={`${M}-paralax.webp`} alt="Salão do Trencadís com mesa posta, mural de polvo e parede de tijolos" width="1440" height="1440">
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="faq" id="faq">
+  <div class="wrap grade-faq">
+    <div class="faq-titulo">
+      <h2 class="titulo-secao revelar">Dúvidas <em>antes de celebrar?</em></h2>
+      <a class="btn revelar" href="#contato">Solicite uma proposta</a>
+    </div>
+    <div class="lista-faq revelar">
+      {faq.map(([pergunta, resposta]) => (
+        <details>
+          <summary>{pergunta} <span class="seta" aria-hidden="true"></span></summary>
+          <p class="resposta">{resposta}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALERIA ===== -->
+<section class="galeria secao-clara" id="galeria">
+  <div class="wrap">
+    <div class="cabecalho-secao">
+      <div>
+        <h2 class="titulo-secao revelar">Um espaço, <em>muitas possibilidades de celebrar</em></h2>
+      </div>
+      <p class="texto-apoio revelar">Conheça os ambientes e veja o Trencadís em diferentes ocasiões</p>
+    </div>
+    <ul class="grade-galeria grade-galeria--trencadis revelar">
+      {galeria.map((f) => (
+        <li class={f.classe}><button class="galeria-abrir" type="button" aria-label={`Ampliar foto: ${f.alt}`}><img src={`${M}-galeria${f.n}.webp`} alt={f.alt} width={f.w} height={f.h} loading="lazy"></button></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<!-- ===== CONTATO / FORMULÁRIO ===== -->
+<section class="contato" id="contato">
+  <div class="contato-midia">
+    <img src={`${M}-formulario.webp`} alt="" width="1440" height="960" loading="lazy">
+  </div>
+  <img class="canto canto-topo" src="/trencadis/canto.svg" alt="" aria-hidden="true" width="1080" height="1080" loading="lazy">
+  <div class="wrap grade-contato">
+    <div>
+      <h2 class="titulo-secao revelar">Seu aniversário <em>combina com o Trencadís.</em></h2>
+      <p class="texto-apoio revelar">Conte como imagina sua comemoração e vamos conversar sobre os detalhes.</p>
+    </div>
+
+    <LeadForm id="trencadis-form" preset={preset} submitUrl={webhook} class="revelar" hidden={{ 'Local do evento': 'Espaço Trencadís (Pinheiros)' }} defaults={{ tipo_evento: 'Aniversario' }} />
+  </div>
+</section>
+
+</main>
+
+<!-- ===== LIGHTBOX DA GALERIA ===== -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada da galeria" hidden>
+  <button class="lightbox-fechar" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <button class="btn-seta voltar lightbox-anterior" type="button" aria-label="Foto anterior"><span class="seta" aria-hidden="true"></span></button>
+  <figure class="lightbox-figura">
+    <img id="lightbox-img" alt="">
+    <figcaption id="lightbox-contador"></figcaption>
+  </figure>
+  <button class="btn-seta lightbox-proxima" type="button" aria-label="Próxima foto"><span class="seta" aria-hidden="true"></span></button>
+</div>
+
+<!-- ===== RODAPÉ ===== -->
+<Footer logo="/trencadis/logo-branco.svg" logoAlt="Trencadís Eventos" logoWidth={631} logoHeight={202} copyright="Copyright © 2026 Trencadís Eventos - Todos os direitos reservados" />
+
+  <script>
+    import '../scripts/lespai-lp.js';
+    import '../scripts/lespai-form.ts';
+  </script>
+</Base>
