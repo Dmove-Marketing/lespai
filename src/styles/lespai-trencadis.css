@@ -200,3 +200,21 @@ html[data-theme="trencadis"] #galeria .cabecalho-secao .texto-apoio { color: #4a
 /* Quebras de linha só no desktop largo */
 br.quebra-lg { display: none; }
 @media (min-width: 1081px) { br.quebra-lg { display: inline; } }
+
+/* Mobile: títulos em 2 linhas, foto da hero enquadrando o salão e grafismo maior */
+br.quebra-mobile { display: none; }
+@media (max-width: 640px) {
+  br.quebra-mobile { display: inline; }
+  html[data-theme="trencadis"] .hero-midia img:not(.canto) { object-position: 8% 50%; }
+  html[data-theme="trencadis"] #topo .canto { width: min(88vw, 400px); }
+  html[data-theme="trencadis"] #contato .canto { width: min(80vw, 360px); }
+  html[data-theme="trencadis"] .grade-sobre h2, html[data-theme="trencadis"] #gastronomia h2 { font-size: 27px; }
+}
+@media (max-width: 640px) {
+  html[data-theme="trencadis"] .grade-sobre h2 em { white-space: nowrap; }
+  html[data-theme="trencadis"] #contato .canto { width: min(50vw, 220px); }
+}
+@media (min-width: 1081px) {
+  html[data-theme="trencadis"] #gastronomia h2 { font-size: clamp(28px, 2.6vw, 38px); }
+  .grade-gastronomia { grid-template-columns: 1.3fr .7fr; }
+}
