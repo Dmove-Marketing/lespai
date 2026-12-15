@@ -50,16 +50,18 @@ html[data-theme="trencadis"] .logo-moldura { border: 0; padding: 0; }
 html[data-theme="trencadis"] .logo-moldura img { width: 150px; }
 
 /* Grafismo de triângulos (canto da marca) */
-html[data-theme="trencadis"] .canto { position: absolute; top: 0; right: 0; z-index: 1; width: clamp(180px, 30vw, 460px); height: auto; transform: scaleX(-1); pointer-events: none; }
+html[data-theme="trencadis"] .canto { position: absolute; top: 0; right: 0; z-index: 1; width: clamp(240px, 44vw, 700px); height: auto; transform: scaleX(-1); pointer-events: none; }
 
 /* Hero */
-html[data-theme="trencadis"] #topo h1 { font-size: clamp(40px, 5.6vw, 80px); line-height: 1.06; max-width: 13em; }
+html[data-theme="trencadis"] #topo h1 { font-size: min(clamp(32px, 4.3vw, 62px), 8.2vh); line-height: 1.08; max-width: 14em; }
+html[data-theme="trencadis"] #topo { padding-bottom: clamp(36px, 7vh, 88px); }
 html[data-theme="trencadis"] .hero-midia::after {
   background:
     linear-gradient(to top, rgba(10,8,8,.9) 0%, rgba(10,8,8,.55) 40%, rgba(10,8,8,.2) 70%, rgba(10,8,8,.45) 100%),
     linear-gradient(to right, rgba(10,8,8,.55) 0%, rgba(10,8,8,0) 65%);
 }
-html[data-theme="trencadis"] #topo .hero-texto { font-weight: 200; font-size: clamp(19px, 1.7vw, 23px); max-width: 30em; color: #ffffff; }
+html[data-theme="trencadis"] #topo .hero-texto { font-weight: 200; font-size: clamp(18px, 1.6vw, 22px); max-width: 30em; color: #ffffff; margin-top: clamp(16px, 3vh, 28px); }
+html[data-theme="trencadis"] #topo .btn { margin-top: clamp(20px, 4vh, 36px); }
 
 /* Sobre */
 html[data-theme="trencadis"] .sobre-texto .texto-apoio { max-width: 34em; }
@@ -88,10 +90,10 @@ html[data-theme="trencadis"] .gastronomia-texto .btn { margin-top: 40px; }
 
 /* Feedbacks: faixa vermelha com cartões pretos */
 html[data-theme="trencadis"] #feedbacks { background: var(--tr-vermelho); }
-html[data-theme="trencadis"] .depoimento { background: var(--tr-preto); border-top: 2px solid var(--tr-amarelo); }
-html[data-theme="trencadis"] .depoimento .aspas { color: var(--tr-amarelo); }
-html[data-theme="trencadis"] .depoimento blockquote { font-family: var(--fonte-texto); font-size: 19px; line-height: 1.5; font-weight: 300; color: #ffffff; }
-html[data-theme="trencadis"] .depoimento cite { color: var(--tr-amarelo); font-weight: 700; }
+html[data-theme="trencadis"] .depoimento { background: #ffffff; border-top: 3px solid var(--tr-amarelo); }
+html[data-theme="trencadis"] .depoimento .aspas { color: var(--tr-vermelho); }
+html[data-theme="trencadis"] .depoimento blockquote { font-family: var(--fonte-texto); font-size: 19px; line-height: 1.5; font-weight: 400; color: var(--tr-preto); }
+html[data-theme="trencadis"] .depoimento cite { color: var(--tr-vermelho); font-weight: 700; border-top-color: rgba(15, 13, 13, 0.16); }
 
 /* Feedbacks animados: entram um a um, flutuam de leve e sobem no hover */
 .js .grade-feedbacks--animada.revelar { opacity: 1; transform: none; }
@@ -104,7 +106,7 @@ html[data-theme="trencadis"] .depoimento cite { color: var(--tr-amarelo); font-w
   .grade-feedbacks--animada .depoimento { animation: flutuar-tr 4.5s ease-in-out infinite alternate; }
   .grade-feedbacks--animada .depoimento:nth-child(2) { animation-delay: -1.5s; }
   .grade-feedbacks--animada .depoimento:nth-child(3) { animation-delay: -3s; }
-  .grade-feedbacks--animada .depoimento:hover { animation-play-state: paused; scale: 1.02; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35); }
+  .grade-feedbacks--animada .depoimento:hover { animation-play-state: paused; scale: 1.02; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28); }
 }
 @media (prefers-reduced-motion: reduce) {
   .js .grade-feedbacks--animada .depoimento { opacity: 1; translate: none; transition: none; }
@@ -166,10 +168,10 @@ html[data-theme="trencadis"] .rodape img:first-child { width: 150px; }
   .grade-gastronomia { grid-template-columns: 1fr; }
   html[data-theme="trencadis"] .gastronomia-texto { text-align: center; }
   html[data-theme="trencadis"] .gastronomia-texto .texto-apoio { margin-left: auto; margin-right: auto; }
-  html[data-theme="trencadis"] .canto { width: clamp(150px, 38vw, 260px); }
+  html[data-theme="trencadis"] .canto { width: clamp(200px, 54vw, 340px); }
 }
 @media (max-width: 640px) {
-  html[data-theme="trencadis"] #topo h1 { font-size: min(40px, 10.6vw); }
+  html[data-theme="trencadis"] #topo h1 { font-size: min(36px, 9.6vw); }
   html[data-theme="trencadis"] .logo-moldura img { width: 118px; }
   html[data-theme="trencadis"] .depoimento blockquote { font-size: 17px; }
 }
@@ -178,3 +180,23 @@ html[data-theme="trencadis"] .rodape img:first-child { width: 150px; }
 html[data-theme="trencadis"] .grade-gastronomia .mosaico-equipe figure { aspect-ratio: 3 / 4; }
 html[data-theme="trencadis"] #topo .hero-texto { max-width: 34em; }
 .grade-gastronomia .mosaico-equipe { grid-area: auto; }
+
+/* Galeria: o subtítulo voltava ao cinza claro do tema escuro (sem leitura no fundo branco) */
+html[data-theme="trencadis"] #galeria .cabecalho-secao .texto-apoio { color: #4a4543; }
+
+/* Sobre e Gastronomia: colunas e tamanhos para as quebras de linha pedidas (desktop) */
+@media (min-width: 1081px) {
+  html[data-theme="trencadis"] .grade-sobre { grid-template-columns: 1fr 420px; gap: clamp(40px, 5vw, 72px); }
+  html[data-theme="trencadis"] .sobre-texto .texto-apoio { max-width: none; font-size: 17px; }
+}
+@media (min-width: 901px) {
+  .grade-gastronomia { grid-template-columns: 1.15fr .85fr; }
+  html[data-theme="trencadis"] #gastronomia h2 { font-size: clamp(28px, 2.9vw, 42px); }
+}
+@media (max-width: 640px) {
+  html[data-theme="trencadis"] #gastronomia h2 { font-size: 28px; }
+}
+
+/* Quebras de linha só no desktop largo */
+br.quebra-lg { display: none; }
+@media (min-width: 1081px) { br.quebra-lg { display: inline; } }
