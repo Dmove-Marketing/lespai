@@ -218,3 +218,11 @@ br.quebra-mobile { display: none; }
   html[data-theme="trencadis"] #gastronomia h2 { font-size: clamp(28px, 2.6vw, 38px); }
   .grade-gastronomia { grid-template-columns: 1.3fr .7fr; }
 }
+@media (min-width: 1081px) {
+  html[data-theme="trencadis"] #gastronomia h2 { font-size: clamp(34px, 3.5vw, 50px); }
+  .grade-gastronomia { grid-template-columns: 1fr 1fr; }
+}
+br.quebra-lg.quebra-mobile { display: none; }
+@media (min-width: 1081px) { br.quebra-lg.quebra-mobile { display: inline; } }
+@media (max-width: 640px) { br.quebra-lg.quebra-mobile { display: inline; } }
+@media (max-width: 640px) { html[data-theme="trencadis"] #gastronomia h2 { font-size: min(27px, 6.5vw); } }
