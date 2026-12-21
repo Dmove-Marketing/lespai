@@ -229,3 +229,5 @@ br.quebra-lg.quebra-mobile { display: none; }
 @media (min-width: 1081px) {
   .grade-gastronomia { grid-template-columns: .85fr 1.15fr; gap: clamp(24px, 3vw, 48px); }
 }
+/* Mosaico com 8 fotos (3 + 3 + 2): centraliza a coluna menor */
+@media (min-width: 901px) { .grade-gastronomia .mosaico-equipe .coluna:nth-child(3) { margin-top: 0; justify-content: center; } }
