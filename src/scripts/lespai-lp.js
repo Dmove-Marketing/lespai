@@ -205,3 +205,30 @@
   }, { rootMargin: '200px 0px' });
   videos.forEach(function (v) { io.observe(v); });
 })();
+
+// Depoimentos longos: no mobile o texto é recolhido e ganha "Ler mais"
+document.querySelectorAll('[data-ler-mais] .depoimento').forEach((card) => {
+  const texto = card.querySelector('blockquote');
+  if (!texto) return;
+  const botao = document.createElement('button');
+  botao.type = 'button';
+  botao.className = 'ler-mais';
+  botao.textContent = 'Ler mais';
+  botao.hidden = true;
+  botao.setAttribute('aria-expanded', 'false');
+  texto.after(botao);
+
+  const medir = () => {
+    if (card.classList.contains('aberto')) return;
+    const cortado = texto.scrollHeight - texto.clientHeight > 4;
+    texto.classList.toggle('cortado', cortado);
+    botao.hidden = !cortado;
+  };
+  botao.addEventListener('click', () => {
+    const aberto = card.classList.toggle('aberto');
+    botao.textContent = aberto ? 'Ler menos' : 'Ler mais';
+    botao.setAttribute('aria-expanded', String(aberto));
+    if (!aberto) medir();
+  });
+  new ResizeObserver(medir).observe(texto);
+});

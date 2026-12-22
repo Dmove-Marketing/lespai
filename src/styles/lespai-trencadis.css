@@ -232,13 +232,22 @@ br.quebra-lg.quebra-mobile { display: none; }
 /* Mosaico com 8 fotos (3 + 3 + 2): centraliza a coluna menor */
 @media (min-width: 901px) { .grade-gastronomia .mosaico-equipe .coluna:nth-child(3) { margin-top: 0; justify-content: center; } }
 
-/* 5 depoimentos: 3 na primeira linha e 2 (os mais longos) na segunda */
+/* 5 depoimentos: 2 (os mais longos) na primeira linha e 3 na segunda */
 html[data-theme="trencadis"] .depoimento blockquote p { margin: 0; }
 html[data-theme="trencadis"] .depoimento blockquote p + p { margin-top: .8em; }
 .js .grade-feedbacks--animada .depoimento:nth-child(4) { transition-delay: .18s, .18s, 0s, 0s; }
 .js .grade-feedbacks--animada .depoimento:nth-child(5) { transition-delay: .36s, .36s, 0s, 0s; }
 @media (min-width: 901px) {
   .grade-feedbacks { grid-template-columns: repeat(6, 1fr); }
-  .grade-feedbacks .depoimento { grid-column: span 2; }
-  .grade-feedbacks .depoimento:nth-child(n+4) { grid-column: span 3; }
+  .grade-feedbacks .depoimento { grid-column: span 3; }
+  .grade-feedbacks .depoimento:nth-child(n+3) { grid-column: span 2; }
+}
+
+/* Mobile: cartões com a mesma altura; texto longo recolhido com "Ler mais" */
+html[data-theme="trencadis"] .ler-mais { display: none; }
+@media (max-width: 640px) {
+  .grade-feedbacks[data-ler-mais] { align-items: stretch; }
+  html[data-theme="trencadis"] #feedbacks .depoimento:not(.aberto) blockquote { max-height: 15em; overflow: hidden; }
+  html[data-theme="trencadis"] #feedbacks .depoimento:not(.aberto) blockquote.cortado { -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
+  html[data-theme="trencadis"] .ler-mais:not([hidden]) { display: inline-block; margin-top: 12px; padding: 8px 4px; border: 0; background: none; cursor: pointer; font: 700 14px/1 var(--fonte-texto); color: var(--tr-vermelho); text-decoration: underline; text-underline-offset: 4px; }
 }
