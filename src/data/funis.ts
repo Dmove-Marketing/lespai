@@ -14,6 +14,7 @@ const overrides: Record<string, HubEntry> = {
   'catering-casamentos': { label: 'Casamentos', img: `${P}/lespai-cateringcasamentos-hero.webp`, order: 2 },
   'trencadis-aniversarios': { label: 'Aniversários no Trencadís', img: `${P}/lespai-trencadisaniversarios-hero.webp`, order: 3 },
   bio: { label: 'BIO', img: `${P}/lespai-cateringcorporativo-tiposdeeventos5.webp`, order: 99 },
+  'bio-trencadis': { hidden: true },
   // 404: { hidden: true },
 };
 

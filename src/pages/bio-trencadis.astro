@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import LeadForm from '../components/LeadForm.astro';
+import config from '../../config.json';
+import '../styles/lespai.css';
+import '../styles/lespai-hub.css';
+import '../styles/lespai-trencadis.css';
+
+const P = config.media.cdn_base + '/photos';
+const fundo = `${P}/lespai-trencadisaniversarios-bio.webp`;
+const site = 'https://www.lespaibanqueteria.com.br/espaco-para-eventos';
+---
+
+<Base
+  theme="trencadis"
+  title="Trencadís | Espaço de eventos em Pinheiros"
+  description="Celebre com gastronomia autoral em um ambiente descolado e criativo."
+  canonical={`https://${config.domain}/bio-trencadis`}
+  ogImage={fundo}
+  favicon={`${P}/favicon.webp`}
+  noIndex={true}
+  hideWhatsApp={true}
+>
+  <Fragment slot="head">
+    <link rel="preload" href="/fonts/Mulish-Light.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/fonts/Mulish-BoldItalic.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" as="image" href={fundo} fetchpriority="high" />
+  </Fragment>
+
+  <main class="bio">
+    <div class="bio-fundo">
+      <img src={fundo} alt="" width="1600" height="826" fetchpriority="high" />
+    </div>
+    <img class="canto canto-topo" src="/trencadis/canto.svg" alt="" aria-hidden="true" width="1080" height="1080">
+
+    <div class="bio-conteudo">
+      <a class="logo-moldura" href={site} aria-label="Trencadís Eventos">
+        <img src="/trencadis/logo-branco.svg" alt="Trencadís Eventos" width="631" height="202" />
+      </a>
+
+      <p class="bio-abas">Casamentos | Corporativos | Eventos Sociais</p>
+
+      <h1>Um espaço de eventos com <em>personalidade e expressão</em></h1>
+      <p class="hero-texto">Celebre com gastronomia autoral em um ambiente descolado e criativo</p>
+
+      <a class="btn btn-contorno" href={site} target="_blank" rel="noopener" data-funil="site">
+        Conheça nosso site <span class="seta" aria-hidden="true"></span>
+      </a>
+
+      <h2 class="bio-form-titulo">Solicite uma proposta</h2>
+      <LeadForm id="trencadis-bio-form" hidden={{ 'Local do evento': 'Espaço Trencadís (Pinheiros)' }} />
+    </div>
+  </main>
+  <Footer
+    logo="/trencadis/logo-branco.svg"
+    logoAlt="Trencadís Eventos"
+    logoWidth={631}
+    logoHeight={202}
+    copyright="Copyright © 2026 Trencadís Eventos - Todos os direitos reservados"
+  />
+
+  <script>
+    import '../scripts/lespai-form.ts';
+    document.querySelectorAll('[data-funil]').forEach((el) =>
+      el.addEventListener('click', () => {
+        (window as any).dataLayer = (window as any).dataLayer || [];
+        (window as any).dataLayer.push({ event: 'escolha_funil', funil: el.getAttribute('data-funil') });
+      }),
+    );
+  </script>
+</Base>
